@@ -1,4 +1,52 @@
-==ParseModule==
+==TWatScanner==
+The class implements web-assembly-text scanning tasks.
+The primary method of the class is Next(). The method scans the text for a proper wasmtext and populates the fields of the class with the relative information.  The method returns false, if the file can no longer parsed. (either due to an error of an end of the file)
+
+In order scan through a web assembly text file, one should set the text buffer first  (via SetSource) and then continuously call Next() method. 
+  p.SetSource(text);
+  while p.Next do begin
+  
+  end;
+===Fields===
+* buf - the text buffer set by SetSource(). It can be changed at any time, but you shouldn't change it.
+* idx - offset, where the Next() function will start scanning from. If it's zero, then scanning will start from the first character. However if it's 1, then idx will also start from the first character (as Pascal strings are 1-based)
+* token - web assembly token found
+* instrCode - name of the web-assembly instruction parsed. It's only populated if token found is instruction
+* ofs - offset where the token has been found
+* resText - the textual representation of the token. 
+===Token Types===
+The following tokens are returned during web assembly text scanning
+* weNone - parsing hasn't started yet. This is the initial value. You should never encounter it while parsing
+* weError - an error occurred during parsing
+* weIdent - identifier is found. see resText for the value
+* weString - a string is found, see resText for the value
+* weNumber - a number has been found, see resText for the value. Integer value can acquired by using resInt32() function
+* weOpenBrace - an opening brace 
+* weCloseBrace - an closing brace
+* weAsmSymbol - assembler symbol encountered ('''this is not a web assembly text standard''')
+* weInstr - instruction is found. See resText and instrCode for the exact instruction
+* weFunc - '''func''' keyword is found
+* weParam - '''param''' keyword is found
+* weResult - '''result''' keyword is found
+* weModule - '''module''' keyword is found
+* weMut - '''mut''' keyword is found
+* weFuncRef - '''fundref''' keyword is found
+* wei32 - '''i32''' keyword is found
+* wei64 - '''i64''' keyword is found
+* wef32 - '''f32''' keyword is found
+* wef64 - '''f64''' keyword is found
+* weType - '''type''' keyword is found
+* weImport - '''import''' keyword is found
+* weGlobal - '''global''' keyword is found
+* weTabl - '''table''' keyword is found
+* weMemory - '''memory''' keyword is found
+* weLocal - '''local''' keyword is found
+* weExport - '''export''' keyword is found
+* weElem - '''elem''' keyword is found
+* weData - '''data''' keyword is found 
+* weOffset - '''offset'''  keyword is found 
+
+==ParseModule()==
 function is declared at '''watparse.pas'''
  function ParseModule(sc: TWatScanner; dst: TWasmModule; var errMsg: string): Boolean; overload;
  function ParseModule(sc: TWatScanner; dst: TWasmModule; out err: TParseResult): Boolean; overload;
