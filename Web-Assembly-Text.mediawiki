@@ -43,35 +43,125 @@ The overriding method doesn't have to call '''inherited'''.
 
 ===Token Types===
 The following tokens are returned during web assembly text scanning
-* weNone - parsing hasn't started yet. This is the initial value. You should never encounter it while parsing
-* weError - an error occurred during parsing
-* weIdent - identifier is found. see resText for the value
-* weString - a string is found, see resText for the value
-* weNumber - a number has been found, see resText for the value. Integer value can acquired by using resInt32() function
-* weOpenBrace - an opening brace 
-* weCloseBrace - an closing brace
-* weAsmSymbol - assembler symbol encountered ('''this is not a web assembly text standard''')
-* weInstr - instruction is found. See resText and instrCode for the exact instruction
-* weFunc - '''func''' keyword is found
-* weParam - '''param''' keyword is found
-* weResult - '''result''' keyword is found
-* weModule - '''module''' keyword is found
-* weMut - '''mut''' keyword is found
-* weFuncRef - '''fundref''' keyword is found
-* wei32 - '''i32''' keyword is found
-* wei64 - '''i64''' keyword is found
-* wef32 - '''f32''' keyword is found
-* wef64 - '''f64''' keyword is found
-* weType - '''type''' keyword is found
-* weImport - '''import''' keyword is found
-* weGlobal - '''global''' keyword is found
-* weTabl - '''table''' keyword is found
-* weMemory - '''memory''' keyword is found
-* weLocal - '''local''' keyword is found
-* weExport - '''export''' keyword is found
-* weElem - '''elem''' keyword is found
-* weData - '''data''' keyword is found 
-* weOffset - '''offset'''  keyword is found 
+{|
+!Token
+!Wat Reserved Word
+!Description
+|-
+|weNone
+|
+|parsing hasn't started yet. This is the initial value. You should never encounter it while parsing
+|-
+|weError
+|
+|an error occurred during parsing
+|-
+|weIdent
+|
+|an identifier is found. see resText for the value
+|-
+|weString 
+|
+|a string is found, see resText for the value
+|-
+|weNumber
+|
+|a number has been found, see resText for the value. Integer value can acquired by using resInt32() function
+|-
+|weOpenBrace
+|'''('''
+|
+|-
+|weCloseBrace
+|''')'''
+|
+|-
+|weAsmSymbol
+|
+|assembler symbol encountered ('''this is not a web assembly text standard''')
+|-
+|weInstr
+|
+|instruction is found. See resText and instrCode for the exact instruction
+|-
+|weFunc
+|'''func'''
+|
+|-
+|weParam
+|'''param'''
+|
+|-
+|weResult
+|'''result'''
+|
+|-
+|weModule
+|'''module''' 
+|
+|-
+|weMut
+|'''mut''' 
+|
+|-
+|weFuncRef
+|'''fundref''' 
+|-
+|wei32
+|'''i32''' 
+|-
+|wei64
+|'''i64''' 
+|
+|-
+|wef32
+|'''f32''' 
+|
+|-
+|wef64
+|'''f64'''
+|
+|-
+|weType
+|'''type'''
+|
+|-
+|weImport
+|'''import''' 
+|
+|-
+|weGlobal
+|'''global''' 
+|
+|-
+|weTabl
+|'''table'''
+|
+|-
+|weMemory
+|'''memory'''
+|
+|-
+|weLocal
+|'''local'''
+|
+|-
+|weExport
+|'''export''' 
+|
+|-
+|weElem
+|'''elem'''
+|
+|-
+|weData
+|'''data'''
+|
+|-
+|weOffset
+|'''offset'''
+|
+|}
 
 ==ParseModule()==
 function is declared at '''watparse.pas'''
