@@ -30,6 +30,7 @@ There's no internal state that's maintained by the function. If '''idx''' or '''
 * instrCode - name of the web-assembly instruction parsed. It's only populated if token found is instruction
 * ofs - offset where the token has been found
 * resText - the textual representation of the token. 
+* asmCmd - assembler symbol name 
 ===DoComment()===
  procedure TWatScanner.DoComment(ofs: Integer; const cmt: string);
 The method allows to "register" a comment from the input text. Comments are not part of the scanner output and are skipped during parsing. Yet, it's possible to get "acknowledged" regarding the comment.
@@ -78,7 +79,9 @@ The following tokens are returned during web assembly text scanning
 |-
 |weAsmSymbol
 |
-|assembler symbol encountered ('''this is not a web assembly text standard''')
+|assembler symbol encountered ('''this is not a web assembly text standard'''). 
+
+see '''asmCmd''' for the symbol name and '''resCmd''' for the symbol value
 |-
 |weInstr
 |
