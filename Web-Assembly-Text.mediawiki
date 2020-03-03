@@ -12,6 +12,15 @@ In order scan through a web assembly text file, one should set the text buffer f
   while p.Next do begin
     ..
   end;
+===Next()===
+The method seeks for the next text token in the provided buffer. As a result '''idx''' will be changed to point to the starting position for the next call to Next(). Fields '''token''','''instrCode''','''ofs''','''resText''' will be populated with scanned information.
+
+The function returns true, if a known text token was found and false otherwise.
+Web-assembly comments are skipped and are never returned by scanner. 
+If one need to catch comments then then should override '''TWatScanner''' HandleComment() method `in a child class.
+
+There's no internal state that's maintained by the function. If '''idx''' or '''buf''' were modified externally in between two calls of Next(), the method will work with the new data.
+
 ===Fields===
 * buf - the text buffer set by SetSource(). It can be changed at any time, but you shouldn't change it.
 * idx - offset, where the Next() function will start scanning from. If it's zero, then scanning will start from the first character. However if it's 1, then idx will also start from the first character (as Pascal strings are 1-based)
