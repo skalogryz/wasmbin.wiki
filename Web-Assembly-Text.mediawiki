@@ -1,4 +1,5 @@
 ==ParseModule==
+function is declared at '''watparse.pas'''
  function ParseModule(sc: TWatScanner; dst: TWasmModule; var errMsg: string): Boolean; overload;
  function ParseModule(sc: TWatScanner; dst: TWasmModule; out err: TParseResult): Boolean; overload;
 Functions parses module content based on the scanner.
