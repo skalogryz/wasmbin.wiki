@@ -86,4 +86,7 @@ The method allows to "register" a comment from the input text. Comments are not 
 * ofs - the character position in '''buf''' where the comment started
 * cmt - the text of the comment (can be multiline)
 
-It's ok to change any of the fields during call of this method. (i.e. changing '''idx''' or '''buf''')
+It's ok to change any of the fields during call of this method. (i.e. changing '''idx''' or '''buf''').
+
+The default implementation of the method does nothing.
+The overriding method doesn't have to call '''inherited'''.
