@@ -19,7 +19,7 @@ The method seeks for the next text token in the provided buffer. As a result '''
 
 The function returns true, if a known text token was found and false otherwise.
 Web-assembly comments are skipped and are never returned by scanner. 
-If one need to catch comments then then should override '''TWatScanner''' HandleComment() method `in a child class.
+If one need to catch comments then then should override '''TWatScanner''' '''DoComment()''' method `in a child class.
 
 There's no internal state that's maintained by the function. If '''idx''' or '''buf''' were modified externally in between two calls of Next(), the method will work with the new data.
 
