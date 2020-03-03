@@ -12,6 +12,8 @@ In order scan through a web assembly text file, one should set the text buffer f
   while p.Next do begin
     ..
   end;
+
+The methods are not using any exceptions. 
 ===Next()===
 The method seeks for the next text token in the provided buffer. As a result '''idx''' will be changed to point to the starting position for the next call to Next(). Fields '''token''','''instrCode''','''ofs''','''resText''' will be populated with scanned information.
 
