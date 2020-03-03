@@ -80,3 +80,10 @@ If an error occurs during parsing the function returns (as either errMsg or as a
 * line - the line number of the webassembly text file where the error occurred
 * pos - the position offset from the begging of the line, where the error occurred
 * offset - the offset from the beginning of the source stream (tracked by TWatScanner)
+===DoComment()===
+ procedure TWatScanner.DoComment(ofs: Integer; const cmt: string);
+The method allows to "register" a comment from the input text. Comments are not part of the scanner output and are skipped during parsing. Yet, it's possible to get "acknowledged" regarding the comment.
+* ofs - the character position in '''buf''' where the comment started
+* cmt - the text of the comment (can be multiline)
+
+It's ok to change any of the fields during call of this method. (i.e. changing '''idx''' or '''buf''')
