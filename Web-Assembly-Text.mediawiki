@@ -34,7 +34,7 @@ There's no internal state that's maintained by the function. If '''idx''' or '''
  procedure TWatScanner.DoComment(ofs: Integer; const cmt: string);
 The method allows to "register" a comment from the input text. Comments are not part of the scanner output and are skipped during parsing. Yet, it's possible to get "acknowledged" regarding the comment.
 * ofs - the character position in '''buf''' where the comment started
-* cmt - the text of the comment (can be multiline)
+* cmt - the text of the comment (can be multiline). Including comment symbols, such as (; or ;;
 
 It's ok to change any of the fields during call of this method. (i.e. changing '''idx''' or '''buf''').
 
