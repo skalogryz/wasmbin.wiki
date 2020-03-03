@@ -5,3 +5,14 @@ function is declared at '''watparse.pas'''
 Functions parses module content based on the scanner.
 Object of scanner (sc) and module (dst) must be created prior to the call of the function
 If an error occurs during parsing the function returns (as either errMsg or as a structure of TParseResult). The result of the function (true/ false indicates) if the function finished successfully 
+===TParseResult===
+  TParseResult = record
+    error  : string;
+    line   : integer;
+    pos    : integer;
+    offset : integer;
+  end
+* error - is the human readable description of the error occurred. This value is returned as '''errMsg''' in recordless version of ParseModule()
+* line - the line number of the webassembly text file where the error occurred
+* pos - the position offset from the begging of the line, where the error occurred
+* offset - the offset from the beginning of the source stream (tracked by TWatScanner)
