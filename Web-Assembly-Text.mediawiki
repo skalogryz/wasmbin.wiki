@@ -1,11 +1,7 @@
 =Guide=
 In order to work with a WasmModule through the code, one need to parse it out either from text or form code.
 ==Normalization==
-Textual format can be written by humans. Thus instead of following (binary) structure, a lot of "inline" declarations can be used. 
-
-For example: a function of a web-assembly module has a type specified to it. It's typically specified by an integer number. But a textual format allows a function type declaration to be "inlined" together with the function declaration. Thus the numerical type reference is omitting. (Yet the having type is important to preform i.e. indirect calls).
-
-In order to fill-out all the missing information, Normalization might be needed. Which is done by '''Normalize()''' function.
+see [[Web-Assembly-Common#Normalization|Normalization]]
 
 =Reference=
 ==TWatScanner==
