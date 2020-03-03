@@ -3,7 +3,7 @@ In order to work with a WasmModule through the code, one need to parse it out ei
 
 =Reference=
 ==TWatScanner==
-The class implements web-assembly-text scanning tasks.
+The class implements web-assembly-text scanning tasks (declared at '''watscanner.pas''').
 The primary method of the class is Next(). The method scans the text for a proper wasmtext and populates the fields of the class with the relative information.  The method returns false, if the file can no longer parsed. (either due to an error of an end of the file)
 
 In order scan through a web assembly text file, one should set the text buffer first  (via SetSource) and then continuously call Next() method. 
