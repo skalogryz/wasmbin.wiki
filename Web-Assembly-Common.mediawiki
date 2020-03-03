@@ -1,0 +1,3 @@
+The following classes are commonly used by either Textual as well as Binary format routines.
+
+Their intention is to be closer to web-assembly format, yet it doesn't necessary matches the exact specification and/or a particular format. They should always be handy for processing and should hide minimal amount of information.
