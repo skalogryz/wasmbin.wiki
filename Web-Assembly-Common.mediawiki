@@ -10,3 +10,24 @@ declared at: wasmmodule.pas
 
 The main class that represents a wasm module. (which is itself is represented by a single binary or textual format)
 The class contains the list of web-assembly declarations, such as: functions, types, exports and imports.
+==TWasmExport==
+declared at: wasmmodule.pas
+
+The class represents an export of a particular wasm entity from a module 
+==TWasmFunc==
+declared at: wasmmodule.pas
+
+The class represents a module function 
+==TWasmInstrList==
+declared at: wasmmodule.pas
+
+The class represents a list of instructions, which is used for some expressions as well as (not-imported) function bodies.
+==TWasmFuncType==
+declared at: wasmmodule
+
+The class represent an function type declaration. It can be a stand-alone entity (that belongs to the list of types declared in a module), as well as an inline declaration of a function.
+
+==TWasmParam==
+declared at: wasmmodule
+
+A basic structure that's used to describe a function parameter.
