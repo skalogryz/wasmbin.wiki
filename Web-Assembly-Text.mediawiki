@@ -1,0 +1,6 @@
+==ParseModule==
+ function ParseModule(sc: TWatScanner; dst: TWasmModule; var errMsg: string): Boolean; overload;
+ function ParseModule(sc: TWatScanner; dst: TWasmModule; out err: TParseResult): Boolean; overload;
+Functions parses module content based on the scanner.
+Object of scanner (sc) and module (dst) must be created prior to the call of the function
+If an error occurs during parsing the function returns (as either errMsg or as a structure of TParseResult). The result of the function (true/ false indicates) if the function finished successfully 
