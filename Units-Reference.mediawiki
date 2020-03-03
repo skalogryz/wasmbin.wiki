@@ -1,0 +1,58 @@
+The list of units. 
+{|
+!Unit
+!Use
+|-
+|watscanner.pas
+|WebAssemblyText scanner
+|-
+|watparser.pas
+|WebAssemblyText Parser
+|-
+|wattest.lpr
+|the application to test textual scanner and parser
+|-
+|wasmtoolutils.pas
+|Utility routines to gather linking information (to be gone?)
+|-
+|wasmtool.lpr
+|The CLI application to perform the symbols replacement (currently being used by FPC)
+|
+|-
+|wasmmodule.pas
+|Common WASM declarations. 
+|-
+|wasmlink.pas
+|Binary information for Web Assembly Linking
+|-
+|wasmbinwriter.pas
+|Routines for binary writting
+|-
+|parseutils.pas
+|Shared test parsing utils, but mostly used by Web Assembly Text
+|-
+|wasmtext.pas
+|Textural representation of WebAssembly instructions and constants
+|-
+|wasmbincode.pas
+|Basic constants and values of WebAssembly. Those match to the binary encoding, yet are used by Common classes. (for extensibility)
+|-
+|wasmbin.pas
+|Binary format structures 
+|-
+|wasm_as_inst.pas
+|to be added
+|-
+|wasmld.lpr
+|Linker... not going to work any time soon
+|-
+|wasmlinkchange.pas
+|High-level utilities to update symbol information in .wasm file. Is being currently used by the FPC-wasm target.
+To be gone soon!
+|- 
+|lebutils.pas
+|Utilities for conversion LEB numbers back and worth. 
+|-
+|wasmbindebug.pas
+|Binary format debugging utilities. (dealing with raw stream to dump information
+|}
