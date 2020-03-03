@@ -1,0 +1,4 @@
+==wattest==
+
+The tool is used to create .wasm binary out of wat files (linear textual files)
+The difference from the official webassembly tool, is that it support generation of symbolic information from the text fiel.
