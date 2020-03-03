@@ -5,7 +5,7 @@ Their intention is to be closer to web-assembly format, yet it doesn't necessary
 ==Normalization==
 Textual format can be written by humans. Thus instead of following (binary) structure, a lot of "inline" declarations can be used. 
 
-For example: a function of a web-assembly module has a type specified to it. It's typically specified by an integer number. But a textual format allows a function type declaration to be "inlined" together with the function declaration. Thus the numerical type reference is omitting. (Yet the having type is important to preform i.e. indirect calls).
+For example: a function of a web-assembly module has a type specified to it. It's typically specified by an integer number. But a textual format allows a function type declaration to be "inlined" together with the function declaration. Thus the numerical type reference is omitting. (Yet having the type number is important to preform i.e. indirect calls).
 
 In order to fill-out all the missing information, Normalization might be needed. Which is done by '''Normalize()''' function.
 =Reference=
