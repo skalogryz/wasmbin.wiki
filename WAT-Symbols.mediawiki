@@ -14,7 +14,7 @@ For example:
     get_local $rhs
     i32.add)
 Here's $add function defined with and specified with ".nostrip" flag. Which corresponds to WASM_SYM_NO_STRIP (0x80), marking the function needs to stay in the very final .wasm file generated.
-==Convention==
+==Conventions==
 * each symbol must be declared on it's own line. Declaring multiple symbols on a single line will only declare the first symbol in the line.
 
 Example:
@@ -24,9 +24,8 @@ Will only set ".local" flag
 The following declaration should be used
   ;;.local
   ;;.nostrip
-
-
-
+* symbol '''.name''' should be followed by the string containing the name. Any symbols non-white space are allowed to be part of the name
+   ;;.name hello_world
 ==Symbols==
 {|
 !Text
