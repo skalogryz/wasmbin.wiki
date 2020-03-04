@@ -33,6 +33,7 @@ There's no internal state that's maintained by the function. If '''idx''' or '''
 * ofs - offset where the token has been found
 * resText - the textual representation of the token. 
 * asmCmd - assembler symbol name 
+* skipAsmSym - the flag indicates if scanner should skip assembler symbols and treat at them as regular comments. The flag is never set by the scanner, but can be changed at any time by the code using the scanner.
 ===DoComment()===
  procedure TWatScanner.DoComment(ofs: Integer; const cmt: string);
 The method allows to "register" a comment from the input text. Comments are not part of the scanner output and are skipped during parsing. Yet, it's possible to get "acknowledged" regarding the comment.
