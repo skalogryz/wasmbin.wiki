@@ -1,0 +1,13 @@
+Web Assembly Text format doesn't provide any support for providing symbolic information. There's some assumption that can be made, such as human readable identifier or import/export name. 
+
+For this purpose the tool provides an extension of the form in order to support symbols.
+
+For the sake of backwards and standard compatibility, the symbols are defined as a single-line constants. 
+Immediately followed by the assembler symbol instructions
+For example:
+  ;;This is my new function
+  ;;.nostrip
+  (func $add (param $lhs i32) (param $rhs i32) (result i32)
+    get_local $lhs
+    get_local $rhs
+    i32.add)
