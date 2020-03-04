@@ -1,7 +1,8 @@
+Symbols are needed as the information for static linking utility. The convention document can be found [https://github.com/WebAssembly/tool-conventions/blob/master/Linking.md here].
+
 Web Assembly Text format doesn't provide any support for providing symbolic information. There's some assumption that can be made, such as human readable identifier or import/export name. 
 
 For this purpose the tool provides an extension of the form in order to support symbols.
-Symbols are needed as a extra information for static linking utility. The convention document can be found [https://github.com/WebAssembly/tool-conventions/blob/master/Linking.md here].
 
 For the sake of backwards and standard compatibility, the symbols are defined as a single-line constants. 
 Immediately followed by the assembler symbol instructions
