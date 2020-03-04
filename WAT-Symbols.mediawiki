@@ -13,4 +13,4 @@ For example:
     get_local $lhs
     get_local $rhs
     i32.add)
-Here's $add function defined with and specified with ".nostrip" flag.
+Here's $add function defined with and specified with ".nostrip" flag. Which corresponds to WASM_SYM_NO_STRIP (0x80), marking the function needs to stay in the very final .wasm file generated.
