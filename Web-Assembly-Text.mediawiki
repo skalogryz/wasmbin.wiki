@@ -26,14 +26,14 @@ If one need to catch comments then then should override '''TWatScanner''' '''DoC
 There's no internal state that's maintained by the function. If '''idx''' or '''buf''' were modified externally in between two calls of Next(), the method will work with the new data.
 
 ===Fields===
-* buf - the text buffer set by SetSource(). It can be changed at any time, but you shouldn't change it.
-* idx - offset, where the Next() function will start scanning from. If it's zero, then scanning will start from the first character. However if it's 1, then idx will also start from the first character (as Pascal strings are 1-based)
-* token - web assembly token found
-* instrCode - name of the web-assembly instruction parsed. It's only populated if token found is instruction
-* ofs - offset where the token has been found
-* resText - the textual representation of the token. 
-* asmCmd - assembler symbol name 
-* skipAsmSym - the flag indicates if scanner should skip assembler symbols and treat at them as regular comments. The flag is never set by the scanner, but can be changed at any time by the code using the scanner.
+* buf: string - the text buffer set by SetSource(). It can be changed at any time, but you shouldn't change it.
+* idx: Integer - offset, where the Next() function will start scanning from. If it's zero, then scanning will start from the first character. However if it's 1, then idx will also start from the first character (as Pascal strings are 1-based)
+* token: TWatToken - web assembly token found
+* instrCode: byte - name of the web-assembly instruction parsed. It's only populated if token found is instruction
+* ofs: Integer - offset where the token has been found
+* resText: string - the textual representation of the token. 
+* asmCmd: string - assembler symbol name 
+* skipAsmSym: Boolean - the flag indicates if scanner should skip assembler symbols and treat at them as regular comments. The flag is never set by the scanner, but can be changed at any time by the code using the scanner.
 ===DoComment()===
  procedure TWatScanner.DoComment(ofs: Integer; const cmt: string);
 The method allows to "register" a comment from the input text. Comments are not part of the scanner output and are skipped during parsing. Yet, it's possible to get "acknowledged" regarding the comment.
