@@ -41,8 +41,8 @@ A basic structure that's used to describe a function parameter.
 declare at: wasmmodule
 
 The class represents an description of a single code instruction. An instance of the class typically belongs to '''TWasmInstr''' class and is allocated by the owning class.
-* code: byte; - the binary code of the WASM instruction.
-* operandIdx: string - the string index reference of the operand. (i.e. for "call $func" or "get_local $oper" instructions)
-* operandNum : integer - the actual binary index reference that needs to be written. For instructions that were created with operandIdx, this value is populated during Normalize() call. For '''call_indirect''' function this value is a table index reference (see below).
-* operandText : string - the textual value of the operand. Used where the operand is not an index, but rather a plain number (all constant operators, i.e. i32.const)
-* insttype : TWasmFuncType - used by '''call_indirect''' only. The inline type declaration or type reference (typeNum, typeIdx). The actual typeNum is populated during Normalize() call. For all other instructions the value is ''null''
+* '''code''': byte; - the binary code of the WASM instruction.
+* '''operandIdx''': string - the string index reference of the operand. (i.e. for "call $func" or "get_local $oper" instructions)
+* '''operandNum''' : integer - the actual binary index reference that needs to be written. For instructions that were created with operandIdx, this value is populated during Normalize() call. For '''call_indirect''' function this value is a table index reference (see below).
+* '''operandText''' : string - the textual value of the operand. Used where the operand is not an index, but rather a plain number (all constant operators, i.e. i32.const)
+* '''insttype''' : TWasmFuncType - used by '''call_indirect''' only. The inline type declaration or type reference (typeNum, typeIdx). The actual typeNum is populated during Normalize() call. For all other instructions the value is ''null''
