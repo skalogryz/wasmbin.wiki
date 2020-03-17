@@ -1,0 +1,10 @@
+According to the linking convention document. In order to get an address of the function, once could use '''i32.const''' operator. 
+
+This is not an actual case. There's no concept of "get address of function" in WebAssembly (as it's not Von Neumann architecture based). So there's not "get address" operation. '''i32.const''' itself only allows numeric (integer) values.
+
+In order to bypass the limitation, the parsing of '''i32.const''' has been extended.
+It's now allowed to specify an index of the function via it's name.
+
+I.e.
+ i32.const $add     
+would be recognized as "get the address of the function with id $add".
