@@ -11,6 +11,10 @@ would be recognized as "get the address of the function with id $add".
 
 However, there's it's not as straight forward as it seems.
 
-Getting "an address of the function" is needed for '''call_indirect''' function. '''call_indirect''' invokes the function, but not by the function index, but rather by the placement of function index in the reference ''table''.
+Getting "an address of the function" is needed for '''call_indirect''' function. '''call_indirect''' invokes the function, but not by the function index, but rather by the placement of function index in ''the reference table''.
 
-
+So, when i32.const with function index is encountered there are 3 steps happening:
+* the specified function by index is registered as an element to ''the reference table''.
+:* the registration of the function results with an offset at ''the reference table''.
+* i32.const value now assigned to the offset (rather than the numeric function index)
+* (optionally) the corresponding relocation information is generated.
