@@ -1,5 +1,6 @@
 The following actions are being made
 ==Instructions==
+* '''local''' parameters reference. For any non empty id reference, idNum is populated (for binary) reference.
 * '''function''' reference for '''call''' instructions. 
 * '''type reference''' for '''call_indirect'''. If the type isn't explicitly declared an new type entry is created on the module level.
 * '''resolving label''' reference for '''br''','''br_if''', '''br_table''', by looking up label stacks and populating "idNum" based on "id", where "id" is not empty string
